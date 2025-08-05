@@ -1,0 +1,44 @@
+# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
+
+# COCO 2017 Keypoints dataset https://cocodataset.org by Microsoft
+# Documentation: https://docs.ultralytics.com/datasets/pose/coco/
+# Example usage: yolo train data=coco-pose.yaml
+# parent
+# ├── ultralytics
+# └── datasets
+#     └── coco-pose  ← downloads here (20.1 GB)
+
+# Train/val/test sets as 1) dir: path/to/imgs, 2) file: path/to/imgs.txt, or 3) list: [path/to/imgs1, path/to/imgs2, ..]
+path: /sn570/datasets/mpii-pose-json # dataset root dir
+train: images/train # train images (relative to 'path') 56599 images
+val: images/val # val images (relative to 'path') 2346 images
+
+
+# Keypoints
+kpt_shape: [9, 3] # number of keypoints, number of dims (2 for x,y or 3 for x,y,visible)
+flip_idx: [0, 2, 1, 4, 3, 6, 5, 8, 7]
+flip_idx: [3, 2, 1, 0, 4, 8, 7, 6, 5]
+keypoint_info:
+  0: left_ankle      # 左踝
+  1: right_hip       # 右髋骨  
+  2: left_hip        # 左髋骨
+  3: right_ankle     # 右踝
+  4: head_top        # 头顶
+  5: right_wrist     # 右腕
+  6: right_shoulder  # 右肩
+  7: left_shoulder   # 左肩
+  8: left_wrist      # 左腕
+
+skeleton:
+  - [4, 6]  # head_top - right_shoulder
+  - [4, 7]  # head_top - left_shoulder
+  - [6, 5]  # right_shoulder - right_wrist
+  - [7, 8]  # left_shoulder - left_wrist
+  - [6, 1]  # right_shoulder - right_hip
+  - [7, 2]  # left_shoulder - left_hip
+  - [1, 2]  # right_hip - left_hip
+  - [1, 3]  # right_hip - right_ankle
+  - [2, 0]  # left_hip - left_ankle
+# Classes
+names:
+  0: person
